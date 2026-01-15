@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>SmokingCat</title>
+</head>
+<body>
+    <div class="search-container">
+        <input type="text" id="songInput" placeholder="Search for a song...">
+        <button id="searchBtn" onclick="searchSong()">Search</button>
+        <div id="resultsList" class="results-list"></div>
+    </div>
+
+    <div class="video-container">
+        <div id="lyrics-upper"></div> 
+        <div id="lyrics-lower"></div>
+        
+        <video id="bgVideo" autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='vids/smkcat.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div id="player" style="display: none;"></div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

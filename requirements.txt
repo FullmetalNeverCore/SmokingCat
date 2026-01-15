@@ -1,0 +1,6 @@
+Flask==3.0.3
+yt-dlp
+librosa
+requests
+numpy
+urllib3

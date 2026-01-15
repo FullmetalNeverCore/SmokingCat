@@ -1,0 +1,222 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.main-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container {
+    position: relative;
+    display: inline-block;
+    height: 100vh; 
+    max-width: 100vw;
+    overflow: hidden;
+    background-color: #000;
+}
+
+video {
+    display: block;
+    height: 100vh;
+    width: auto;
+    object-fit: cover;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.search-container {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+}
+
+.search-bar {
+    display: flex;
+    width: 100%;
+}
+
+.results-list {
+    margin-top: 10px;
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 10px;
+}
+
+.result-item {
+    display: flex;
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.2s;
+    align-items: center;
+}
+
+.result-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.result-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+.result-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.result-title {
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.result-uploader {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+}
+
+input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    outline: none;
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+button {
+    background: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    color: #000;
+}
+
+button:hover {
+    background: #ddd;
+    transform: scale(1.05);
+}
+
+.lyric-active {
+    transform: scale(1.1);
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.loading-text {
+    animation: pulse 1.5s infinite;
+    font-size: 1.5rem !important;
+    color: #ffffff !important;
+}
+
+.fade-out {
+    opacity: 0 !important;
+    transform: translateY(-10px) scale(0.95);
+}    
+
+#lyrics-upper, #lyrics-lower {
+    position: absolute;
+    width: 90%;
+    left: 5%;
+    text-align: center;
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 30px rgba(0,0,0,1), 2px 2px 5px rgba(0,0,0,1);
+    z-index: 10;
+    pointer-events: none;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.align-left {
+    text-align: left !important;
+    left: 10% !important;
+    width: 80% !important;
+}
+
+.align-center {
+    text-align: center !important;
+    left: 5% !important;
+    width: 90% !important;
+}
+
+#lyrics-upper {
+    top: 15%;
+}
+
+#lyrics-lower {
+    bottom: 15%;
+    display: block;
+}
+
+.lyrics-badge {
+    background: #1db954;
+    color: black;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 900;
+    margin-left: 8px;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.no-lyrics-badge {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 8px;
+    display: inline-block;
+}
